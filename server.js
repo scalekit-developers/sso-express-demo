@@ -15,11 +15,11 @@ const app = express();
 const redirectUri = 'http://localhost:3001/callback';
 
 const scalekit = new Scalekit(
-  process.env.SCALEKIT_ENV_URL,
+  process.env.SCALEKIT_ENVIRONMENT_URL,
   process.env.SCALEKIT_CLIENT_ID,
   process.env.SCALEKIT_CLIENT_SECRET
 );
-console.log('ScaleKit initialized successfully');
+console.log('Scalekit initialized successfully');
 
 // Mock user data (replace with database in production)
 const users = [
@@ -163,7 +163,7 @@ app.get('/callback', async (req, res) => {
   }
 
   try {
-    // Get tokens from ScaleKit
+    // Get tokens from Scalekit
     const { user, idToken } = await scalekit.authenticateWithCode(
       code,
       redirectUri
