@@ -8,6 +8,45 @@ Scalekit provides auth and actions on behalf of users, with 600+ connectors and 
 
 For more screenshots, see the [screenshots folder](public/images).
 
+## Run it with your agent
+
+```bash
+git clone https://github.com/scalekit-developers/sso-express-demo.git
+cd sso-express-demo
+```
+
+Start your coding agent (Claude Code, Codex, Cursor…) in that folder and paste:
+
+```text
+Run this example. Install Scalekit's setup skill with
+`npx skills add scalekit-inc/authstack --skill setup-saaskit`,
+then follow "How to run this example" in this folder's AGENTS.md.
+```
+
+Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
+
+**Expected result:** submitting an `@example.com` email on http://localhost:3001/sso-login redirects to Scalekit's SSO simulator. After you fill in its form, the app shows your profile and the decoded ID token.
+
+Your agent reads [`AGENTS.md`](AGENTS.md) for the redirect URI, env vars, expected output and gotchas.
+
+## Prerequisites
+- Node.js 18 or later (or Bun)
+- A Scalekit account: [sign up](https://scalekit.com)
+
+## Run it yourself
+1. In the Scalekit dashboard, add `http://localhost:3001/callback` under Authentication → Redirect URLs.
+2. `cp .env.example .env`, then paste your API credentials (Developers → Settings → API Credentials) into the three `SCALEKIT_` lines. Keep `PORT=3001`: the redirect URI in `server.js` is hard-coded to that port.
+3. Install, build the CSS and start, with npm:
+
+   ```bash
+   npm install
+   npx tailwindcss -i ./public/css/input.css -o ./public/css/output.css
+   npm start
+   ```
+
+   Or with Bun: `bun install`, the same `bunx tailwindcss …` line, then `bun run dev`. While you edit the views, `npm run build:css` rebuilds the CSS on every change.
+4. Open http://localhost:3001/sso-login and sign in with any `@example.com` email (the dev environment's SSO simulator). The plain login form at http://localhost:3001/login takes the demo user below.
+
 ## Features
 
 - Single Sign-On (SSO) authentication powered by Scalekit
@@ -16,52 +55,6 @@ For more screenshots, see the [screenshots folder](public/images).
 - Clean and modern UI using Tailwind CSS
 - Server-side rendering with EJS templates
 - Example of Scalekit SSO integration
-
-## Setup
-
-You can use either Bun or npm to run this project.
-
-### Using Bun (Recommended)
-
-1. Install dependencies:
-
-```bash
-bun install
-```
-
-2. Build Tailwind CSS:
-
-```bash
-bun run build:css
-```
-
-3. Start the server:
-
-```bash
-bun run dev
-```
-
-### Using npm
-
-1. Install dependencies:
-
-```bash
-npm install
-```
-
-2. Build Tailwind CSS:
-
-```bash
-npm run build:css
-```
-
-3. Start the server:
-
-```bash
-npm run dev
-```
-
-4. Visit http://localhost:3001 in your browser
 
 ## Scalekit SDK methods 
 
@@ -124,7 +117,7 @@ Example
 
 ## Demo Credentials
 
-- Username: demo
+- Email: the `DEMO_USER_EMAIL` value (sample `demo@example.com`)
 - Password: demo123
 
 ## Technologies Used
