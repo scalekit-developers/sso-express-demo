@@ -10,17 +10,15 @@ For more screenshots, see the [screenshots folder](public/images).
 
 ## Run it with your agent
 
-```bash
-git clone https://github.com/scalekit-developers/sso-express-demo.git
-cd sso-express-demo
-```
-
-Start your coding agent (Claude Code, Codex, Cursor…) in that folder and paste:
+Paste this into your coding agent (Claude Code, Codex, Cursor…). It clones the repo if you haven't:
 
 ```text
-Run this example. Install Scalekit's setup skill with
+Run the Scalekit example at https://github.com/scalekit-developers/sso-express-demo.
+If the current folder isn't this example in a clone of that repo, run
+`git clone https://github.com/scalekit-developers/sso-express-demo.git` and `cd sso-express-demo`.
+Then install Scalekit's setup skill there with
 `npx skills add scalekit-inc/authstack --skill setup-saaskit`,
-then follow "How to run this example" in this folder's AGENTS.md.
+and follow "How to run this example" in that folder's AGENTS.md.
 ```
 
 Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
